@@ -5,8 +5,7 @@ Record a hard part slower, play it back at normal speed. Varispeed slows the who
 at another speed fit the tempo by themselves.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="Varispeed, dark theme" width="300">
-  <img src="docs/screenshot-grey.png" alt="Varispeed, grey theme" width="300">
+  <img src="docs/screenshot.png" alt="Varispeed" width="600">
 </p>
 
 ## Features

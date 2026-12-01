@@ -4,7 +4,7 @@
 
 (() => {
   const $ = (id) => document.getElementById(id);
-  const VERSION = '1.0.2';
+  const VERSION = '1.1.0';
   const MIN = 25, MAX = 150;
   const PRESETS = [50, 60, 70, 75, 80, 85, 90, 100];
   const PROPS = ['enable_tempo_percent', 'tempo_percent', 'pitch', 'playing', 'record_enabled'];
@@ -18,37 +18,37 @@
   const I18N = {
     es: { _name: 'Español', on: 'Activado', off: 'Desactivado', reset: 'Volver a 100 %', normal: 'Velocidad normal',
       slower: '{v} BPM efectivos · más lento', faster: '{v} BPM efectivos · más rápido',
-      fit: 'Cuadrar las tomas grabadas a otra velocidad', dark: 'Oscuro', grey: 'Gris',
+      fit: 'Cuadrar las tomas grabadas a otra velocidad', dark: 'Oscuro', color: "Color", cYellow: "Amarillo", cOrange: "Naranja", cRed: "Rojo", cGreen: "Verde", cBlue: "Azul", cPink: "Rosa", cPurple: "Morado", grey: 'Gris',
       connecting: 'Conectando con LUNA…', waiting: 'Esperando a LUNA…', noSession: 'Abre una sesión en LUNA.',
       fixing: 'Cuadrando la toma…', fixed: '{name} cuadrada', fixedN: '{n} tomas cuadradas', fixFail: 'No se ha podido cuadrar {name}', refused: 'LUNA no ha aceptado el cambio', copied: 'Informe copiado' },
     en: { _name: 'English', on: 'On', off: 'Off', reset: 'Back to 100 %', normal: 'Normal speed',
       slower: '{v} BPM in effect · slower', faster: '{v} BPM in effect · faster',
-      fit: 'Fit takes recorded at another speed', dark: 'Dark', grey: 'Grey',
+      fit: 'Fit takes recorded at another speed', dark: 'Dark', color: "Colour", cYellow: "Yellow", cOrange: "Orange", cRed: "Red", cGreen: "Green", cBlue: "Blue", cPink: "Pink", cPurple: "Purple", grey: 'Grey',
       connecting: 'Connecting to LUNA…', waiting: 'Waiting for LUNA…', noSession: 'Open a session in LUNA.',
       fixing: 'Fitting the take…', fixed: '{name} fitted', fixedN: '{n} takes fitted', fixFail: 'Could not fit {name}', refused: 'LUNA did not take the change', copied: 'Report copied' },
     ca: { _name: 'Català', on: 'Activat', off: 'Desactivat', reset: 'Tornar a 100 %', normal: 'Velocitat normal',
       slower: '{v} BPM efectius · més lent', faster: '{v} BPM efectius · més ràpid',
-      fit: 'Quadrar les preses gravades a una altra velocitat', dark: 'Fosc', grey: 'Gris',
+      fit: 'Quadrar les preses gravades a una altra velocitat', dark: 'Fosc', color: "Color", cYellow: "Groc", cOrange: "Taronja", cRed: "Vermell", cGreen: "Verd", cBlue: "Blau", cPink: "Rosa", cPurple: "Morat", grey: 'Gris',
       connecting: 'Connectant amb LUNA…', waiting: 'Esperant LUNA…', noSession: 'Obre una sessió a LUNA.',
       fixing: 'Quadrant la presa…', fixed: '{name} quadrada', fixedN: '{n} preses quadrades', fixFail: "No s'ha pogut quadrar {name}", refused: 'LUNA no ha acceptat el canvi', copied: 'Informe copiat' },
     fr: { _name: 'Français', on: 'Activé', off: 'Désactivé', reset: 'Revenir à 100 %', normal: 'Vitesse normale',
       slower: '{v} BPM effectifs · plus lent', faster: '{v} BPM effectifs · plus rapide',
-      fit: 'Caler les prises enregistrées à une autre vitesse', dark: 'Sombre', grey: 'Gris',
+      fit: 'Caler les prises enregistrées à une autre vitesse', dark: 'Sombre', color: "Couleur", cYellow: "Jaune", cOrange: "Orange", cRed: "Rouge", cGreen: "Vert", cBlue: "Bleu", cPink: "Rose", cPurple: "Violet", grey: 'Gris',
       connecting: 'Connexion à LUNA…', waiting: 'En attente de LUNA…', noSession: 'Ouvrez une session dans LUNA.',
       fixing: 'Calage de la prise…', fixed: '{name} calée', fixedN: '{n} prises calées', fixFail: 'Impossible de caler {name}', refused: "LUNA n'a pas accepté le changement", copied: 'Rapport copié' },
     de: { _name: 'Deutsch', on: 'Ein', off: 'Aus', reset: 'Zurück auf 100 %', normal: 'Normale Geschwindigkeit',
       slower: '{v} BPM wirksam · langsamer', faster: '{v} BPM wirksam · schneller',
-      fit: 'Mit anderer Geschwindigkeit aufgenommene Takes anpassen', dark: 'Dunkel', grey: 'Grau',
+      fit: 'Mit anderer Geschwindigkeit aufgenommene Takes anpassen', dark: 'Dunkel', color: "Farbe", cYellow: "Gelb", cOrange: "Orange", cRed: "Rot", cGreen: "Grün", cBlue: "Blau", cPink: "Pink", cPurple: "Lila", grey: 'Grau',
       connecting: 'Verbinde mit LUNA…', waiting: 'Warte auf LUNA…', noSession: 'Öffne eine Session in LUNA.',
       fixing: 'Take wird angepasst…', fixed: '{name} angepasst', fixedN: '{n} Takes angepasst', fixFail: '{name} konnte nicht angepasst werden', refused: 'LUNA hat die Änderung nicht übernommen', copied: 'Bericht kopiert' },
     it: { _name: 'Italiano', on: 'Attivo', off: 'Disattivo', reset: 'Torna a 100 %', normal: 'Velocità normale',
       slower: '{v} BPM effettivi · più lento', faster: '{v} BPM effettivi · più veloce',
-      fit: 'Adatta le riprese registrate a un’altra velocità', dark: 'Scuro', grey: 'Grigio',
+      fit: 'Adatta le riprese registrate a un’altra velocità', dark: 'Scuro', color: "Colore", cYellow: "Giallo", cOrange: "Arancione", cRed: "Rosso", cGreen: "Verde", cBlue: "Blu", cPink: "Rosa", cPurple: "Viola", grey: 'Grigio',
       connecting: 'Connessione a LUNA…', waiting: 'In attesa di LUNA…', noSession: 'Apri una sessione in LUNA.',
       fixing: 'Adatto la ripresa…', fixed: '{name} adattata', fixedN: '{n} riprese adattate', fixFail: 'Impossibile adattare {name}', refused: 'LUNA non ha accettato la modifica', copied: 'Rapporto copiato' },
     pt: { _name: 'Português', on: 'Ligado', off: 'Desligado', reset: 'Voltar a 100 %', normal: 'Velocidade normal',
       slower: '{v} BPM efetivos · mais lento', faster: '{v} BPM efetivos · mais rápido',
-      fit: 'Acertar os takes gravados a outra velocidade', dark: 'Escuro', grey: 'Cinzento',
+      fit: 'Acertar os takes gravados a outra velocidade', dark: 'Escuro', color: "Cor", cYellow: "Amarelo", cOrange: "Laranja", cRed: "Vermelho", cGreen: "Verde", cBlue: "Azul", cPink: "Rosa", cPurple: "Roxo", grey: 'Cinzento',
       connecting: 'A ligar ao LUNA…', waiting: 'À espera do LUNA…', noSession: 'Abre uma sessão no LUNA.',
       fixing: 'A acertar o take…', fixed: '{name} acertado', fixedN: '{n} takes acertados', fixFail: 'Não foi possível acertar {name}', refused: 'O LUNA não aceitou a mudança', copied: 'Relatório copiado' },
   };
@@ -79,10 +79,25 @@
 
   // ---- Theme and language ----------------------------------------------------------------------
   let theme = store.get('theme') === 'grey' ? 'grey' : 'dark';
+  const COLORS = ['yellow', 'orange', 'red', 'green', 'blue', 'pink', 'purple'];
+  let color = COLORS.includes(store.get('color')) ? store.get('color') : 'yellow';
+  const closeColors = () => { $('colorMenu').hidden = true; $('colorBtn').classList.remove('open'); };
+  $('colorBtn').onclick = (ev) => { ev.stopPropagation(); const open = $('colorMenu').hidden; $('colorMenu').hidden = !open; $('colorBtn').classList.toggle('open', open); };
+  document.addEventListener('mousedown', (ev) => { if (!ev.target.closest?.('.colors')) closeColors(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeColors(); });
   let repaint = () => {};
   function paintStatic() {
     document.documentElement.lang = lang;
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.color = color;
+    $('colorBtn').title = t('color'); $('colorBtn').setAttribute('aria-label', t('color'));
+    $('colorMenu').replaceChildren(...COLORS.map((c) => {
+      const b = document.createElement('button'); b.className = c === color ? 'on' : '';
+      b.innerHTML = `<i class="sw" data-color="${c}" data-theme="${theme}"></i><span></span><svg viewBox="0 0 12 12"><path d="M2.5 6.5L5 9L9.5 3.5"/></svg>`;
+      b.querySelector('span').textContent = t(`c${c[0].toUpperCase()}${c.slice(1)}`);
+      b.onclick = () => { color = c; store.set('color', c); closeColors(); paintStatic(); };
+      return b;
+    }));
     $('ver').textContent = `v${VERSION}`;
     $('lang').replaceChildren(...LANGS.map((c) => Object.assign(document.createElement('option'), { value: c, textContent: I18N[c]._name })));
     $('lang').value = lang;
